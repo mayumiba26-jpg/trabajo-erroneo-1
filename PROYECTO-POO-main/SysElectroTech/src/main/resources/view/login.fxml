@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<HBox xmlns="http://javafx.com/javafx/17.0.12"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="pe.edu.upeu.syselectrotech.controller.LoginController"
+      fx:id="loginRoot"
+      styleClass="login-root"
+      stylesheets="@../css/erp-theme.css"
+      prefWidth="880" prefHeight="540">
+
+    <!-- ===== PANEL IZQUIERDO ===== -->
+    <VBox styleClass="login-left-panel" prefWidth="400" alignment="CENTER" spacing="0">
+        <padding><Insets top="50" left="44" right="44" bottom="40"/></padding>
+
+        <!-- Icono grande -->
+        <Label text="⚡" style="-fx-font-size:64px; -fx-text-fill:#3B82F6;
+               -fx-effect:dropshadow(gaussian,rgba(37,99,235,0.8),30,0.6,0,0);"/>
+        <VBox.margin><Insets bottom="20"/></VBox.margin>
+
+        <!-- Nombre del sistema -->
+        <Label text="SysElectroTech" styleClass="login-brand-title"
+               style="-fx-font-size:30px;"/>
+        <VBox.margin><Insets bottom="8"/></VBox.margin>
+        <Label text="Gestión Inteligente de Equipos Electrónicos"
+               styleClass="login-brand-subtitle" wrapText="true"
+               style="-fx-text-alignment:center;" maxWidth="320"/>
+
+        <!-- Spacer -->
+        <Region VBox.vgrow="ALWAYS"/>
+
+        <!-- Chips de características -->
+        <HBox spacing="10" alignment="CENTER">
+            <Label text="📦 Inventario" style="-fx-background-color:rgba(37,99,235,0.25);
+                   -fx-text-fill:#93C5FD; -fx-background-radius:20;
+                   -fx-padding:5 12 5 12; -fx-font-size:11px;"/>
+            <Label text="🛒 Ventas" style="-fx-background-color:rgba(16,185,129,0.25);
+                   -fx-text-fill:#6EE7B7; -fx-background-radius:20;
+                   -fx-padding:5 12 5 12; -fx-font-size:11px;"/>
+            <Label text="📊 Reportes" style="-fx-background-color:rgba(245,158,11,0.25);
+                   -fx-text-fill:#FCD34D; -fx-background-radius:20;
+                   -fx-padding:5 12 5 12; -fx-font-size:11px;"/>
+        </HBox>
+        <VBox.margin><Insets top="24"/></VBox.margin>
+        <Label text="Sistema ERP Profesional · 2026"
+               style="-fx-text-fill:#475569; -fx-font-size:11px;"/>
+    </VBox>
+
+    <!-- ===== PANEL DERECHO ===== -->
+    <VBox styleClass="login-right-panel" HBox.hgrow="ALWAYS"
+          alignment="CENTER" spacing="0">
+        <padding><Insets top="50" left="52" right="52" bottom="40"/></padding>
+
+        <!-- Encabezado -->
+        <Label text="Bienvenido" styleClass="login-welcome"/>
+        <VBox.margin><Insets bottom="4"/></VBox.margin>
+        <Label text="Ingresa tus credenciales para continuar"
+               styleClass="login-welcome-sub"/>
+        <VBox.margin><Insets bottom="36"/></VBox.margin>
+
+        <!-- Campo Usuario -->
+        <Label text="USUARIO" styleClass="login-field-label"/>
+        <VBox.margin><Insets bottom="6"/></VBox.margin>
+        <TextField fx:id="txtUsuario" styleClass="login-field"
+                   promptText="Ingresa tu usuario"
+                   maxWidth="1.7976931348623157E308"/>
+        <VBox.margin><Insets bottom="18"/></VBox.margin>
+
+        <!-- Campo Contraseña -->
+        <Label text="CONTRASEÑA" styleClass="login-field-label"/>
+        <VBox.margin><Insets bottom="6"/></VBox.margin>
+        <PasswordField fx:id="txtClave" styleClass="login-field"
+                       promptText="••••••••"
+                       maxWidth="1.7976931348623157E308"/>
+        <VBox.margin><Insets bottom="12"/></VBox.margin>
+
+        <!-- Recordarme + Error -->
+        <HBox alignment="CENTER_LEFT">
+            <CheckBox fx:id="chkRecordar" text="Recordarme"
+                      styleClass="login-checkbox"/>
+        </HBox>
+        <VBox.margin><Insets bottom="4"/></VBox.margin>
+        <Label fx:id="lblError" text="" wrapText="true"
+               style="-fx-text-fill:#EF4444; -fx-font-size:12px;
+                      -fx-min-height:18; -fx-max-width:340;"/>
+        <VBox.margin><Insets bottom="10"/></VBox.margin>
+
+        <!-- Botón principal -->
+        <Button fx:id="btnIngresar" text="⚡  Iniciar Sesión"
+                styleClass="login-btn" onAction="#login"
+                maxWidth="1.7976931348623157E308"/>
+        <VBox.margin><Insets bottom="12"/></VBox.margin>
+
+        <!-- Spacer -->
+        <Region VBox.vgrow="ALWAYS"/>
+
+        <!-- Footer -->
+        <Label text="SysElectroTech ERP  ·  v2.0.0  ·  © 2026"
+               styleClass="login-footer"/>
+    </VBox>
+</HBox>

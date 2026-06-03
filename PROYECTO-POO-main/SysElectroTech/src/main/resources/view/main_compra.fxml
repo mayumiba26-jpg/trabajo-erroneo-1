@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fitToWidth="true"
+            stylesheets="@../css/erp-theme.css"
+            styleClass="content-scroll">
+    <content>
+        <VBox spacing="16" style="-fx-background-color:#F1F5F9; -fx-padding:24;">
+            <VBox spacing="4">
+                <Label text="Registro de Compras"
+                       style="-fx-font-size:22px; -fx-font-weight:bold; -fx-text-fill:#0F172A;"/>
+                <Label text="Ingreso de mercaderia, proveedores y costos de reposicion."
+                       style="-fx-font-size:12px; -fx-text-fill:#64748B;"/>
+            </VBox>
+
+            <HBox spacing="16" alignment="TOP_LEFT">
+                <VBox spacing="14" HBox.hgrow="ALWAYS"
+                      style="-fx-background-color:#FFFFFF; -fx-background-radius:12; -fx-padding:18;
+                             -fx-effect:dropshadow(gaussian, rgba(0,0,0,0.07), 10, 0, 0, 2);">
+                    <Label text="Datos de compra"
+                           style="-fx-font-size:14px; -fx-font-weight:bold; -fx-text-fill:#0F172A;"/>
+                    <GridPane hgap="12" vgap="10">
+                        <Label text="Proveedor:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <ComboBox promptText="Seleccionar proveedor" prefWidth="260"
+                                  GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                        <Label text="Comprobante:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                        <TextField promptText="Factura / Guia" prefWidth="180"
+                                   GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+                        <Label text="Fecha:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <DatePicker prefWidth="160" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                        <Label text="Estado:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                        <ComboBox promptText="Recibido" prefWidth="180"
+                                  GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+                    </GridPane>
+                </VBox>
+
+                <VBox spacing="10" prefWidth="260"
+                      style="-fx-background-color:#FFFFFF; -fx-background-radius:12; -fx-padding:18;
+                             -fx-effect:dropshadow(gaussian, rgba(0,0,0,0.07), 10, 0, 0, 2);">
+                    <Label text="Totales"
+                           style="-fx-font-size:14px; -fx-font-weight:bold; -fx-text-fill:#0F172A;"/>
+                    <HBox alignment="CENTER_LEFT">
+                        <Label text="Items" style="-fx-text-fill:#64748B;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="0" style="-fx-font-weight:bold;"/>
+                    </HBox>
+                    <HBox alignment="CENTER_LEFT">
+                        <Label text="Costo total" style="-fx-text-fill:#64748B;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="S/ 0.00"
+                               style="-fx-font-size:20px; -fx-font-weight:bold; -fx-text-fill:#10B981;"/>
+                    </HBox>
+                    <Button text="Guardar compra" maxWidth="1.7976931348623157E308"
+                            style="-fx-background-color:#10B981; -fx-text-fill:white; -fx-font-weight:bold;
+                                   -fx-background-radius:8; -fx-padding:10 14 10 14;"/>
+                </VBox>
+            </HBox>
+
+            <VBox spacing="12"
+                  style="-fx-background-color:#FFFFFF; -fx-background-radius:12; -fx-padding:18;
+                         -fx-effect:dropshadow(gaussian, rgba(0,0,0,0.07), 10, 0, 0, 2);">
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <ComboBox promptText="Producto" prefWidth="280"/>
+                    <TextField promptText="Cantidad" prefWidth="100"/>
+                    <TextField promptText="Costo unitario" prefWidth="130"/>
+                    <Button text="Agregar item"
+                            style="-fx-background-color:#2563EB; -fx-text-fill:white; -fx-font-weight:bold;
+                                   -fx-background-radius:8; -fx-padding:8 16 8 16;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Nueva compra"
+                            style="-fx-background-color:#F8FAFC; -fx-text-fill:#64748B;
+                                   -fx-border-color:#E2E8F0; -fx-border-radius:8; -fx-background-radius:8;"/>
+                </HBox>
+
+                <TableView prefHeight="300">
+                    <columns>
+                        <TableColumn text="Producto" prefWidth="260"/>
+                        <TableColumn text="Categoria" prefWidth="130"/>
+                        <TableColumn text="Cantidad" prefWidth="90"/>
+                        <TableColumn text="Costo" prefWidth="100"/>
+                        <TableColumn text="Subtotal" prefWidth="110"/>
+                        <TableColumn text="Acciones" prefWidth="120"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="Agrega productos para registrar la compra"
+                               style="-fx-text-fill:#94A3B8;"/>
+                    </placeholder>
+                </TableView>
+            </VBox>
+        </VBox>
+    </content>
+</ScrollPane>

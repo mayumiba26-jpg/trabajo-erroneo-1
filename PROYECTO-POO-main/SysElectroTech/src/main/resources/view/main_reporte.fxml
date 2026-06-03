@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fitToWidth="true"
+            stylesheets="@../css/erp-theme.css"
+            styleClass="content-scroll">
+    <content>
+        <VBox spacing="16" style="-fx-background-color:#F1F5F9; -fx-padding:24;">
+            <VBox spacing="4">
+                <Label text="Reportes"
+                       style="-fx-font-size:22px; -fx-font-weight:bold; -fx-text-fill:#0F172A;"/>
+                <Label text="Consulta de ventas, compras, inventario y movimientos."
+                       style="-fx-font-size:12px; -fx-text-fill:#64748B;"/>
+            </VBox>
+
+            <HBox spacing="12" alignment="CENTER_LEFT"
+                  style="-fx-background-color:#FFFFFF; -fx-background-radius:12; -fx-padding:16;
+                         -fx-effect:dropshadow(gaussian, rgba(0,0,0,0.07), 10, 0, 0, 2);">
+                <ComboBox promptText="Tipo de reporte" prefWidth="200"/>
+                <DatePicker promptText="Desde" prefWidth="150"/>
+                <DatePicker promptText="Hasta" prefWidth="150"/>
+                <TextField promptText="Cliente, proveedor o producto" prefWidth="260"/>
+                <Button text="Consultar"
+                        style="-fx-background-color:#2563EB; -fx-text-fill:white; -fx-font-weight:bold;
+                               -fx-background-radius:8; -fx-padding:8 16 8 16;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Exportar PDF"
+                        style="-fx-background-color:#F8FAFC; -fx-text-fill:#0F172A;
+                               -fx-border-color:#E2E8F0; -fx-border-radius:8; -fx-background-radius:8;"/>
+                <Button text="Exportar Excel"
+                        style="-fx-background-color:#F8FAFC; -fx-text-fill:#0F172A;
+                               -fx-border-color:#E2E8F0; -fx-border-radius:8; -fx-background-radius:8;"/>
+            </HBox>
+
+            <HBox spacing="16">
+                <VBox styleClass="kpi-card" HBox.hgrow="ALWAYS" spacing="4">
+                    <Label text="Ventas" styleClass="kpi-label"/>
+                    <Label text="S/ 0.00" styleClass="kpi-value, kpi-value-blue"/>
+                    <Label text="Periodo seleccionado" styleClass="chart-subtitle"/>
+                </VBox>
+                <VBox styleClass="kpi-card" HBox.hgrow="ALWAYS" spacing="4">
+                    <Label text="Compras" styleClass="kpi-label"/>
+                    <Label text="S/ 0.00" styleClass="kpi-value, kpi-value-green"/>
+                    <Label text="Costo acumulado" styleClass="chart-subtitle"/>
+                </VBox>
+                <VBox styleClass="kpi-card" HBox.hgrow="ALWAYS" spacing="4">
+                    <Label text="Margen" styleClass="kpi-label"/>
+                    <Label text="0%" style="-fx-font-size:28px; -fx-font-weight:bold; -fx-text-fill:#F59E0B;"/>
+                    <Label text="Utilidad estimada" styleClass="chart-subtitle"/>
+                </VBox>
+            </HBox>
+
+            <HBox spacing="16">
+                <VBox styleClass="chart-card" HBox.hgrow="ALWAYS" spacing="8">
+                    <Label text="Movimiento mensual" styleClass="chart-title"/>
+                    <LineChart prefHeight="230" legendVisible="false" animated="true">
+                        <xAxis><CategoryAxis label=""/></xAxis>
+                        <yAxis><NumberAxis label=""/></yAxis>
+                    </LineChart>
+                </VBox>
+                <VBox styleClass="chart-card" prefWidth="320" spacing="8">
+                    <Label text="Distribucion por categoria" styleClass="chart-title"/>
+                    <PieChart prefHeight="230" labelsVisible="true" animated="true"/>
+                </VBox>
+            </HBox>
+
+            <VBox spacing="10"
+                  style="-fx-background-color:#FFFFFF; -fx-background-radius:12; -fx-padding:16;
+                         -fx-effect:dropshadow(gaussian, rgba(0,0,0,0.07), 10, 0, 0, 2);">
+                <Label text="Detalle del reporte" styleClass="chart-title"/>
+                <TableView prefHeight="260">
+                    <columns>
+                        <TableColumn text="Fecha" prefWidth="130"/>
+                        <TableColumn text="Operacion" prefWidth="160"/>
+                        <TableColumn text="Documento" prefWidth="140"/>
+                        <TableColumn text="Nombre" prefWidth="240"/>
+                        <TableColumn text="Total" prefWidth="120"/>
+                        <TableColumn text="Estado" prefWidth="120"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="Selecciona filtros y consulta un reporte"
+                               style="-fx-text-fill:#94A3B8;"/>
+                    </placeholder>
+                </TableView>
+            </VBox>
+        </VBox>
+    </content>
+</ScrollPane>

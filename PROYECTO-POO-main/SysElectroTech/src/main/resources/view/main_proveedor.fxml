@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/17.0.12"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="pe.edu.upeu.syselectrotech.controller.ProveedorController"
+      spacing="16"
+      stylesheets="@../css/erp-theme.css"
+      style="-fx-background-color:#F1F5F9; -fx-padding:24;">
+
+    <Label text="Gestión de Proveedores"
+           style="-fx-font-size:20px; -fx-font-weight:bold; -fx-text-fill:#0F172A;"/>
+
+    <GridPane hgap="12" vgap="10">
+        <Label text="DNI/RUC:"              GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtDniRuc"        GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="180" styleClass="text-field"/>
+        <Label text="Nombre/Razón Social:"  GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+        <TextField fx:id="txtNombre"        GridPane.rowIndex="0" GridPane.columnIndex="3" prefWidth="220" styleClass="text-field"/>
+
+        <Label text="Tipo Doc:"             GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbTipoDoc"        GridPane.rowIndex="1" GridPane.columnIndex="1" prefWidth="180" styleClass="combo-box"/>
+        <Label text="Celular:"              GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+        <TextField fx:id="txtCelular"       GridPane.rowIndex="1" GridPane.columnIndex="3" prefWidth="220" styleClass="text-field"/>
+
+        <Label text="Email:"                GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtEmail"         GridPane.rowIndex="2" GridPane.columnIndex="1" prefWidth="180" styleClass="text-field"/>
+        <Label text="Dirección:"            GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+        <TextField fx:id="txtDireccion"     GridPane.rowIndex="2" GridPane.columnIndex="3" prefWidth="220" styleClass="text-field"/>
+    </GridPane>
+
+    <HBox spacing="10">
+        <Button text="💾 Guardar" onAction="#guardar" styleClass="btn-primary"/>
+        <Button text="🔄 Limpiar" onAction="#limpiar" styleClass="btn-secondary"/>
+    </HBox>
+
+    <HBox spacing="8" alignment="CENTER_LEFT">
+        <TextField fx:id="txtBuscar" promptText="🔍 Buscar proveedor..."
+                   prefWidth="300" styleClass="text-field" onKeyReleased="#buscar"/>
+    </HBox>
+
+    <TableView fx:id="tblProveedores" VBox.vgrow="ALWAYS" styleClass="table-view">
+        <columns>
+            <TableColumn fx:id="colId"      text="ID"        prefWidth="60"/>
+            <TableColumn fx:id="colDniRuc"  text="DNI/RUC"   prefWidth="110"/>
+            <TableColumn fx:id="colNombre"  text="Nombre"    prefWidth="200"/>
+            <TableColumn fx:id="colTipo"    text="Tipo Doc"  prefWidth="90"/>
+            <TableColumn fx:id="colCelular" text="Celular"   prefWidth="100"/>
+            <TableColumn fx:id="colEmail"   text="Email"     prefWidth="160"/>
+            <TableColumn fx:id="colAccion"  text="Acciones"  prefWidth="150"/>
+        </columns>
+    </TableView>
+</VBox>

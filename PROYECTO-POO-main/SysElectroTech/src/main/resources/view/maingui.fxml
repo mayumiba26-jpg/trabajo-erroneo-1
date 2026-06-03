@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<BorderPane xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="pe.edu.upeu.syselectrotech.controller.MainGuiController"
+            fx:id="mainRoot"
+            styleClass="erp-root"
+            stylesheets="@../css/erp-theme.css">
+
+    <!-- ===== TOPBAR ===== -->
+    <top>
+        <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="0">
+            <padding><Insets left="16" right="16"/></padding>
+            <!-- Título módulo activo -->
+            <Label fx:id="lblModulo" text="Dashboard" styleClass="topbar-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <!-- Modo oscuro toggle -->
+            <Button fx:id="btnModo" text="🌙 Modo Oscuro" styleClass="mode-toggle"
+                    onAction="#toggleModo"/>
+            <HBox.margin><Insets right="12"/></HBox.margin>
+            <!-- Notificaciones -->
+            <StackPane>
+                <Button fx:id="btnNotif" text="🔔" styleClass="topbar-btn"
+                        onAction="#toggleNotificaciones"/>
+                <Label fx:id="badgeNotif" text="3" styleClass="notif-badge"
+                       translateX="10" translateY="-10"/>
+            </StackPane>
+            <HBox.margin><Insets right="8"/></HBox.margin>
+            <!-- Perfil usuario -->
+            <VBox alignment="CENTER_RIGHT" style="-fx-padding:0 0 0 12;
+                  -fx-border-color:transparent transparent transparent #E2E8F0;
+                  -fx-border-width:0 0 0 1;">
+                <Label fx:id="lblUsuarioTop" text="Administrador" styleClass="topbar-user"/>
+                <Label fx:id="lblPerfilTop" text="Root" styleClass="topbar-role"/>
+            </VBox>
+            <HBox.margin><Insets left="12"/></HBox.margin>
+            <Label text="👤" style="-fx-font-size:22px; -fx-text-fill:#64748B;
+                   -fx-padding:0 4 0 8;"/>
+        </HBox>
+    </top>
+
+    <!-- ===== SIDEBAR + CONTENT ===== -->
+    <center>
+        <HBox>
+            <!-- SIDEBAR -->
+            <VBox fx:id="sidebar" styleClass="sidebar">
+                <!-- Logo -->
+                <VBox styleClass="sidebar-logo-area">
+                    <Label text="⚡ SysElectroTech" styleClass="sidebar-logo-text"/>
+                    <Label text="ERP · Equipos Electrónicos" styleClass="sidebar-logo-sub"/>
+                </VBox>
+
+                <!-- Sección Principal -->
+                <Label text="PRINCIPAL" styleClass="sidebar-section-label"/>
+                <Button fx:id="btnDashboard" text="🏠  Dashboard"
+                        styleClass="sidebar-btn, sidebar-btn-active"
+                        onAction="#navDashboard" maxWidth="240"/>
+
+                <!-- Sección Inventario -->
+                <Label text="INVENTARIO" styleClass="sidebar-section-label"/>
+                <Button fx:id="btnProductos" text="📦  Productos"
+                        styleClass="sidebar-btn" onAction="#navProductos" maxWidth="240"/>
+                <Button fx:id="btnCategorias" text="🏷  Categorías"
+                        styleClass="sidebar-btn" onAction="#navCategorias" maxWidth="240"/>
+                <Button fx:id="btnMarcas" text="🏭  Marcas"
+                        styleClass="sidebar-btn" onAction="#navMarcas" maxWidth="240"/>
+                <Button fx:id="btnProveedores" text="🚛  Proveedores"
+                        styleClass="sidebar-btn" onAction="#navProveedores" maxWidth="240"/>
+
+                <!-- Sección Ventas -->
+                <Label text="VENTAS" styleClass="sidebar-section-label"/>
+                <Button fx:id="btnClientes" text="👥  Clientes"
+                        styleClass="sidebar-btn" onAction="#navClientes" maxWidth="240"/>
+                <Button fx:id="btnVentas" text="🛒  Registro de Ventas"
+                        styleClass="sidebar-btn" onAction="#navVentas" maxWidth="240"/>
+                <Button fx:id="btnCompras" text="📥  Compras"
+                        styleClass="sidebar-btn" onAction="#navCompras" maxWidth="240"/>
+
+                <!-- Sección Reportes -->
+                <Label text="REPORTES" styleClass="sidebar-section-label"/>
+                <Button fx:id="btnReportes" text="📊  Reportes"
+                        styleClass="sidebar-btn" onAction="#navReportes" maxWidth="240"/>
+
+                <!-- Sección Admin -->
+                <Label text="ADMIN" styleClass="sidebar-section-label"/>
+                <Button fx:id="btnConfig" text="⚙  Configuración"
+                        styleClass="sidebar-btn" onAction="#navConfig" maxWidth="240"/>
+
+                <Region VBox.vgrow="ALWAYS"/>
+
+                <!-- Botón Cerrar Sesión -->
+                <VBox styleClass="sidebar-bottom">
+                    <Button text="🚪  Cerrar Sesión" styleClass="sidebar-logout"
+                            onAction="#cerrarSesion" maxWidth="240"/>
+                </VBox>
+            </VBox>
+
+            <!-- CONTENT: Tab con contenido dinámico -->
+            <StackPane HBox.hgrow="ALWAYS">
+                <TabPane fx:id="tabPaneFx" tabClosingPolicy="SELECTED_TAB"
+                         styleClass="erp-tabpane" HBox.hgrow="ALWAYS"/>
+                <!-- Panel de notificaciones overlay -->
+                <VBox fx:id="panelNotif" styleClass="notif-panel"
+                      maxWidth="300" maxHeight="400"
+                      StackPane.alignment="TOP_RIGHT"
+                      translateX="-10" translateY="5"
+                      visible="false" managed="false">
+                    <Label text="🔔  Notificaciones (3)" styleClass="notif-header"/>
+                    <VBox fx:id="listaNotif" spacing="0"/>
+                    <Button text="Ver todas las notificaciones"
+                            style="-fx-background-color:transparent;-fx-text-fill:#2563EB;
+                                   -fx-font-size:12px;-fx-padding:10 16 12 16;-fx-cursor:hand;"
+                            maxWidth="1.7976931348623157E308"/>
+                </VBox>
+            </StackPane>
+        </HBox>
+    </center>
+</BorderPane>

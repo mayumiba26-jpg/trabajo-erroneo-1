@@ -1,0 +1,354 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports
+              http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="comprobante_venta"
+              pageWidth="595" pageHeight="842"
+              columnWidth="535" leftMargin="30" rightMargin="30"
+              topMargin="20" bottomMargin="20"
+              uuid="a1b2c3d4-e5f6-7890-abcd-ef1234567890">
+
+  <!-- ======= PARÁMETROS ======= -->
+  <parameter name="P_EMPRESA_NOMBRE"   class="java.lang.String"/>
+  <parameter name="P_EMPRESA_RUC"      class="java.lang.String"/>
+  <parameter name="P_EMPRESA_DIR"      class="java.lang.String"/>
+  <parameter name="P_EMPRESA_UBIGEO"   class="java.lang.String"/>
+  <parameter name="P_SERIE"            class="java.lang.String"/>
+  <parameter name="P_NUM_DOC"          class="java.lang.String"/>
+  <parameter name="P_FECHA"            class="java.lang.String"/>
+  <parameter name="P_TIPO_DOC"         class="java.lang.String"/>
+  <parameter name="P_CLI_DNIRUC"       class="java.lang.String"/>
+  <parameter name="P_CLI_NOMBRE"       class="java.lang.String"/>
+  <parameter name="P_CLI_TIPO_DOC"     class="java.lang.String"/>
+  <parameter name="P_BASE_IMPONIBLE"   class="java.lang.Double"/>
+  <parameter name="P_IGV"              class="java.lang.Double"/>
+  <parameter name="P_DESCUENTO"        class="java.lang.Double"/>
+  <parameter name="P_TOTAL"            class="java.lang.Double"/>
+  <parameter name="P_USUARIO"          class="java.lang.String"/>
+  <parameter name="P_TOTAL_LETRAS"     class="java.lang.String"/>
+
+  <!-- ======= DATASOURCE (detalles de venta) ======= -->
+  <field name="item"           class="java.lang.Integer"/>
+  <field name="codigo"         class="java.lang.String"/>
+  <field name="descripcion"    class="java.lang.String"/>
+  <field name="cantidad"       class="java.lang.Double"/>
+  <field name="precioUnitario" class="java.lang.Double"/>
+  <field name="descuento"      class="java.lang.Double"/>
+  <field name="subtotal"       class="java.lang.Double"/>
+
+  <!-- ======= CABECERA DE PÁGINA ======= -->
+  <pageHeader>
+    <band height="160" splitType="Stretch">
+
+      <!-- Franja azul empresa - izquierda -->
+      <rectangle>
+        <reportElement x="0" y="0" width="340" height="70" backcolor="#0F172A" forecolor="#0F172A" uuid="r1"/>
+        <graphicElement><pen lineWidth="0"/></graphicElement>
+      </rectangle>
+
+      <!-- Nombre empresa -->
+      <staticText>
+        <reportElement x="10" y="6" width="320" height="26" forecolor="#FFFFFF" uuid="s1"/>
+        <textElement><font size="16" isBold="true" fontName="SansSerif"/></textElement>
+        <text><![CDATA[SysElectroTech S.A.C.]]></text>
+      </staticText>
+      <textField>
+        <reportElement x="10" y="32" width="320" height="14" forecolor="#93C5FD" uuid="t1"/>
+        <textElement><font size="9" fontName="SansSerif"/></textElement>
+        <textFieldExpression><![CDATA["RUC: " + $P{P_EMPRESA_RUC}]]></textFieldExpression>
+      </textField>
+      <textField>
+        <reportElement x="10" y="46" width="320" height="13" forecolor="#93C5FD" uuid="t2"/>
+        <textElement><font size="8" fontName="SansSerif"/></textElement>
+        <textFieldExpression><![CDATA[$P{P_EMPRESA_DIR}]]></textFieldExpression>
+      </textField>
+      <textField>
+        <reportElement x="10" y="59" width="320" height="11" forecolor="#64748B" forecolor="#93C5FD" uuid="t3"/>
+        <textElement><font size="7" fontName="SansSerif"/></textElement>
+        <textFieldExpression><![CDATA["Ubigeo: " + $P{P_EMPRESA_UBIGEO}]]></textFieldExpression>
+      </textField>
+
+      <!-- Franja azul comprobante - derecha -->
+      <rectangle>
+        <reportElement x="345" y="0" width="190" height="70" backcolor="#2563EB" forecolor="#2563EB" uuid="r2"/>
+        <graphicElement><pen lineWidth="0"/></graphicElement>
+      </rectangle>
+      <textField>
+        <reportElement x="345" y="8" width="190" height="20" forecolor="#FFFFFF" uuid="t4"/>
+        <textElement textAlignment="Center"><font size="13" isBold="true" fontName="SansSerif"/></textElement>
+        <textFieldExpression><![CDATA[$P{P_TIPO_DOC}]]></textFieldExpression>
+      </textField>
+      <!-- Línea separadora -->
+      <line>
+        <reportElement x="345" y="30" width="190" height="1" forecolor="#FFFFFF" uuid="l1"/>
+      </line>
+      <textField>
+        <reportElement x="345" y="34" width="190" height="16" forecolor="#FFFFFF" uuid="t5"/>
+        <textElement textAlignment="Center"><font size="11" isBold="true" fontName="SansSerif"/></textElement>
+        <textFieldExpression><![CDATA[$P{P_SERIE} + " - " + $P{P_NUM_DOC}]]></textFieldExpression>
+      </textField>
+      <textField>
+        <reportElement x="345" y="52" width="190" height="12" forecolor="#DBEAFE" uuid="t6"/>
+        <textElement textAlignment="Center"><font size="8" fontName="SansSerif"/></textElement>
+        <textFieldExpression><![CDATA["Fecha: " + $P{P_FECHA}]]></textFieldExpression>
+      </textField>
+
+      <!-- Línea divisoria -->
+      <line>
+        <reportElement x="0" y="76" width="535" height="1" forecolor="#E2E8F0" uuid="l2"/>
+      </line>
+
+      <!-- SECCIÓN CLIENTE -->
+      <staticText>
+        <reportElement x="0" y="82" width="535" height="13" forecolor="#64748B" uuid="sc1"/>
+        <textElement><font size="7" isBold="true" fontName="SansSerif"/></textElement>
+        <text><![CDATA[DATOS DEL CLIENTE]]></text>
+      </staticText>
+
+      <!-- Fila cliente -->
+      <staticText>
+        <reportElement x="0" y="97" width="80" height="12" forecolor="#374151" uuid="sc2"/>
+        <textElement><font size="8" isBold="true" fontName="SansSerif"/></textElement>
+        <text><![CDATA[Tipo Doc.:]]></text>
+      </staticText>
+      <textField>
+        <reportElement x="80" y="97" width="120" height="12" uuid="tc1"/>
+        <textElement><font size="8" fontName="SansSerif"/></textElement>
+        <textFieldExpression><![CDATA[$P{P_CLI_TIPO_DOC}]]></textFieldExpression>
+      </textField>
+      <staticText>
+        <reportElement x="200" y="97" width="70" height="12" forecolor="#374151" uuid="sc3"/>
+        <textElement><font size="8" isBold="true" fontName="SansSerif"/></textElement>
+        <text><![CDATA[N° Doc.:]]></text>
+      </staticText>
+      <textField>
+        <reportElement x="270" y="97" width="265" height="12" uuid="tc2"/>
+        <textElement><font size="8" fontName="SansSerif"/></textElement>
+        <textFieldExpression><![CDATA[$P{P_CLI_DNIRUC}]]></textFieldExpression>
+      </textField>
+
+      <staticText>
+        <reportElement x="0" y="111" width="80" height="12" forecolor="#374151" uuid="sc4"/>
+        <textElement><font size="8" isBold="true" fontName="SansSerif"/></textElement>
+        <text><![CDATA[Cliente:]]></text>
+      </staticText>
+      <textField>
+        <reportElement x="80" y="111" width="455" height="12" uuid="tc3"/>
+        <textElement><font size="8" fontName="SansSerif"/></textElement>
+        <textFieldExpression><![CDATA[$P{P_CLI_NOMBRE}]]></textFieldExpression>
+      </textField>
+
+      <!-- Línea divisoria -->
+      <line>
+        <reportElement x="0" y="128" width="535" height="1" forecolor="#E2E8F0" uuid="l3"/>
+      </line>
+
+      <!-- CABECERA DE TABLA -->
+      <rectangle>
+        <reportElement x="0" y="132" width="535" height="18" backcolor="#0F172A" forecolor="#0F172A" uuid="rth"/>
+        <graphicElement><pen lineWidth="0"/></graphicElement>
+      </rectangle>
+      <staticText>
+        <reportElement x="2"   y="134" width="25"  height="14" forecolor="#FFFFFF" uuid="th1"/>
+        <textElement><font size="8" isBold="true" fontName="SansSerif"/></textElement>
+        <text><![CDATA[Ítem]]></text>
+      </staticText>
+      <staticText>
+        <reportElement x="28"  y="134" width="55"  height="14" forecolor="#FFFFFF" uuid="th2"/>
+        <textElement><font size="8" isBold="true" fontName="SansSerif"/></textElement>
+        <text><![CDATA[Código]]></text>
+      </staticText>
+      <staticText>
+        <reportElement x="84"  y="134" width="195" height="14" forecolor="#FFFFFF" uuid="th3"/>
+        <textElement><font size="8" isBold="true" fontName="SansSerif"/></textElement>
+        <text><![CDATA[Descripción del Producto]]></text>
+      </staticText>
+      <staticText>
+        <reportElement x="280" y="134" width="50"  height="14" forecolor="#FFFFFF" uuid="th4"/>
+        <textElement textAlignment="Center"><font size="8" isBold="true" fontName="SansSerif"/></textElement>
+        <text><![CDATA[Cant.]]></text>
+      </staticText>
+      <staticText>
+        <reportElement x="332" y="134" width="68"  height="14" forecolor="#FFFFFF" uuid="th5"/>
+        <textElement textAlignment="Right"><font size="8" isBold="true" fontName="SansSerif"/></textElement>
+        <text><![CDATA[P. Unit.]]></text>
+      </staticText>
+      <staticText>
+        <reportElement x="401" y="134" width="55"  height="14" forecolor="#FFFFFF" uuid="th6"/>
+        <textElement textAlignment="Right"><font size="8" isBold="true" fontName="SansSerif"/></textElement>
+        <text><![CDATA[Dto.]]></text>
+      </staticText>
+      <staticText>
+        <reportElement x="458" y="134" width="75"  height="14" forecolor="#FFFFFF" uuid="th7"/>
+        <textElement textAlignment="Right"><font size="8" isBold="true" fontName="SansSerif"/></textElement>
+        <text><![CDATA[Subtotal]]></text>
+      </staticText>
+    </band>
+  </pageHeader>
+
+  <!-- ======= DETALLE (filas de productos) ======= -->
+  <detail>
+    <band height="18" splitType="Stretch">
+      <!-- Fondo alternado -->
+      <rectangle>
+        <reportElement x="0" y="0" width="535" height="17"
+                       backcolor="#F8FAFC" forecolor="#E2E8F0"
+                       style="alternateRow" uuid="rd1">
+          <printWhenExpression><![CDATA[$V{REPORT_COUNT} % 2 == 0]]></printWhenExpression>
+        </reportElement>
+        <graphicElement><pen lineWidth="0.3" lineColor="#E2E8F0"/></graphicElement>
+      </rectangle>
+      <line>
+        <reportElement x="0" y="17" width="535" height="1" forecolor="#E2E8F0" uuid="ld1"/>
+      </line>
+      <textField>
+        <reportElement x="2"   y="2" width="25"  height="13" uuid="d1"/>
+        <textElement><font size="8" fontName="SansSerif"/></textElement>
+        <textFieldExpression><![CDATA[$F{item}]]></textFieldExpression>
+      </textField>
+      <textField>
+        <reportElement x="28"  y="2" width="55"  height="13" uuid="d2"/>
+        <textElement><font size="8" fontName="SansSerif"/></textElement>
+        <textFieldExpression><![CDATA[$F{codigo}]]></textFieldExpression>
+      </textField>
+      <textField isStretchWithOverflow="true">
+        <reportElement x="84"  y="2" width="195" height="13" uuid="d3"/>
+        <textElement><font size="8" fontName="SansSerif"/></textElement>
+        <textFieldExpression><![CDATA[$F{descripcion}]]></textFieldExpression>
+      </textField>
+      <textField pattern="#,##0.00">
+        <reportElement x="280" y="2" width="50"  height="13" uuid="d4"/>
+        <textElement textAlignment="Center"><font size="8" fontName="SansSerif"/></textElement>
+        <textFieldExpression><![CDATA[$F{cantidad}]]></textFieldExpression>
+      </textField>
+      <textField pattern="#,##0.00">
+        <reportElement x="332" y="2" width="68"  height="13" uuid="d5"/>
+        <textElement textAlignment="Right"><font size="8" fontName="SansSerif"/></textElement>
+        <textFieldExpression><![CDATA[$F{precioUnitario}]]></textFieldExpression>
+      </textField>
+      <textField pattern="#,##0.00">
+        <reportElement x="401" y="2" width="55"  height="13" uuid="d6"/>
+        <textElement textAlignment="Right"><font size="8" fontName="SansSerif"/></textElement>
+        <textFieldExpression><![CDATA[$F{descuento}]]></textFieldExpression>
+      </textField>
+      <textField pattern="#,##0.00">
+        <reportElement x="458" y="2" width="75"  height="13" uuid="d7"/>
+        <textElement textAlignment="Right"><font size="8" fontName="SansSerif"/></textElement>
+        <textFieldExpression><![CDATA[$F{subtotal}]]></textFieldExpression>
+      </textField>
+    </band>
+  </detail>
+
+  <!-- ======= PIE DE PÁGINA ======= -->
+  <pageFooter>
+    <band height="130" splitType="Stretch">
+      <!-- Línea superior -->
+      <line>
+        <reportElement x="0" y="0" width="535" height="1" forecolor="#0F172A" uuid="lf1"/>
+        <graphicElement><pen lineWidth="1.5"/></graphicElement>
+      </line>
+
+      <!-- TOTALES (columna derecha) -->
+      <rectangle>
+        <reportElement x="330" y="4" width="205" height="80" backcolor="#F8FAFC" forecolor="#E2E8F0" uuid="rt"/>
+        <graphicElement><pen lineWidth="0.5"/></graphicElement>
+      </rectangle>
+
+      <staticText>
+        <reportElement x="335" y="10" width="130" height="12" forecolor="#64748B" uuid="ft1"/>
+        <textElement><font size="8" fontName="SansSerif"/></textElement>
+        <text><![CDATA[Base Imponible (Op. Gravada):]]></text>
+      </staticText>
+      <textField pattern="S/ #,##0.00">
+        <reportElement x="466" y="10" width="65" height="12" uuid="fv1"/>
+        <textElement textAlignment="Right"><font size="8" fontName="SansSerif"/></textElement>
+        <textFieldExpression><![CDATA[$P{P_BASE_IMPONIBLE}]]></textFieldExpression>
+      </textField>
+
+      <staticText>
+        <reportElement x="335" y="24" width="130" height="12" forecolor="#64748B" uuid="ft2"/>
+        <textElement><font size="8" fontName="SansSerif"/></textElement>
+        <text><![CDATA[Descuento Global:]]></text>
+      </staticText>
+      <textField pattern="S/ #,##0.00">
+        <reportElement x="466" y="24" width="65" height="12" uuid="fv2"/>
+        <textElement textAlignment="Right"><font size="8" fontName="SansSerif"/></textElement>
+        <textFieldExpression><![CDATA[$P{P_DESCUENTO}]]></textFieldExpression>
+      </textField>
+
+      <staticText>
+        <reportElement x="335" y="38" width="130" height="12" forecolor="#64748B" uuid="ft3"/>
+        <textElement><font size="8" fontName="SansSerif"/></textElement>
+        <text><![CDATA[IGV (18%):]]></text>
+      </staticText>
+      <textField pattern="S/ #,##0.00">
+        <reportElement x="466" y="38" width="65" height="12" uuid="fv3"/>
+        <textElement textAlignment="Right"><font size="8" fontName="SansSerif"/></textElement>
+        <textFieldExpression><![CDATA[$P{P_IGV}]]></textFieldExpression>
+      </textField>
+
+      <line>
+        <reportElement x="332" y="52" width="200" height="1" forecolor="#0F172A" uuid="lf2"/>
+      </line>
+
+      <!-- Total en azul -->
+      <rectangle>
+        <reportElement x="330" y="54" width="205" height="24" backcolor="#2563EB" forecolor="#2563EB" uuid="rtotal"/>
+        <graphicElement><pen lineWidth="0"/></graphicElement>
+      </rectangle>
+      <staticText>
+        <reportElement x="335" y="58" width="80" height="16" forecolor="#FFFFFF" uuid="ft4"/>
+        <textElement><font size="10" isBold="true" fontName="SansSerif"/></textElement>
+        <text><![CDATA[TOTAL:]]></text>
+      </staticText>
+      <textField pattern="S/ #,##0.00">
+        <reportElement x="392" y="58" width="138" height="16" forecolor="#FFFFFF" uuid="fv4"/>
+        <textElement textAlignment="Right"><font size="12" isBold="true" fontName="SansSerif"/></textElement>
+        <textFieldExpression><![CDATA[$P{P_TOTAL}]]></textFieldExpression>
+      </textField>
+
+      <!-- MONTO EN LETRAS (izquierda) -->
+      <staticText>
+        <reportElement x="0" y="10" width="80" height="12" forecolor="#374151" uuid="fl1"/>
+        <textElement><font size="7" isBold="true" fontName="SansSerif"/></textElement>
+        <text><![CDATA[Son:]]></text>
+      </staticText>
+      <textField isStretchWithOverflow="true">
+        <reportElement x="40" y="10" width="280" height="30" uuid="fl2"/>
+        <textElement><font size="7" fontName="SansSerif"/></textElement>
+        <textFieldExpression><![CDATA[$P{P_TOTAL_LETRAS}]]></textFieldExpression>
+      </textField>
+
+      <!-- Usuario / firma -->
+      <staticText>
+        <reportElement x="0" y="50" width="150" height="11" forecolor="#64748B" uuid="fl3"/>
+        <textElement><font size="7" fontName="SansSerif"/></textElement>
+        <text><![CDATA[Atendido por:]]></text>
+      </staticText>
+      <textField>
+        <reportElement x="70" y="50" width="200" height="11" uuid="fl4"/>
+        <textElement><font size="7" fontName="SansSerif"/></textElement>
+        <textFieldExpression><![CDATA[$P{P_USUARIO}]]></textFieldExpression>
+      </textField>
+
+      <!-- Línea firma -->
+      <line>
+        <reportElement x="0" y="90" width="200" height="1" forecolor="#64748B" uuid="lf3"/>
+      </line>
+      <staticText>
+        <reportElement x="0" y="93" width="200" height="10" forecolor="#64748B" uuid="sf1"/>
+        <textElement textAlignment="Center"><font size="6" fontName="SansSerif"/></textElement>
+        <text><![CDATA[Firma y Sello del Vendedor]]></text>
+      </staticText>
+
+      <!-- Nota legal -->
+      <staticText>
+        <reportElement x="0" y="108" width="535" height="10" forecolor="#94A3B8" uuid="sf2"/>
+        <textElement textAlignment="Center"><font size="6" fontName="SansSerif"/></textElement>
+        <text><![CDATA[Representación impresa de Comprobante Electrónico · SysElectroTech ERP v2.0 · www.syselectrotech.pe]]></text>
+      </staticText>
+    </band>
+  </pageFooter>
+
+</jasperReport>

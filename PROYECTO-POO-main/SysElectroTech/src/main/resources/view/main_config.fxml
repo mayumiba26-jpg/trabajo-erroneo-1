@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fitToWidth="true"
+            stylesheets="@../css/erp-theme.css"
+            styleClass="content-scroll">
+    <content>
+        <VBox spacing="16" style="-fx-background-color:#F1F5F9; -fx-padding:24;">
+            <VBox spacing="4">
+                <Label text="Configuracion"
+                       style="-fx-font-size:22px; -fx-font-weight:bold; -fx-text-fill:#0F172A;"/>
+                <Label text="Parametros generales de empresa, comprobantes y preferencias del sistema."
+                       style="-fx-font-size:12px; -fx-text-fill:#64748B;"/>
+            </VBox>
+
+            <HBox spacing="16" alignment="TOP_LEFT">
+                <VBox spacing="14" HBox.hgrow="ALWAYS"
+                      style="-fx-background-color:#FFFFFF; -fx-background-radius:12; -fx-padding:18;
+                             -fx-effect:dropshadow(gaussian, rgba(0,0,0,0.07), 10, 0, 0, 2);">
+                    <Label text="Datos de la empresa"
+                           style="-fx-font-size:14px; -fx-font-weight:bold; -fx-text-fill:#0F172A;"/>
+                    <GridPane hgap="12" vgap="10">
+                        <Label text="RUC:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <TextField promptText="20123456789" prefWidth="180"
+                                   GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                        <Label text="Razon social:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                        <TextField promptText="SysElectroTech S.A.C." prefWidth="280"
+                                   GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+                        <Label text="Direccion:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <TextField promptText="Direccion fiscal" prefWidth="180"
+                                   GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                        <Label text="Telefono:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                        <TextField promptText="999 999 999" prefWidth="280"
+                                   GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+                        <Label text="Correo:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <TextField promptText="ventas@syselectrotech.pe" prefWidth="180"
+                                   GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                        <Label text="Moneda:" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                        <ComboBox promptText="Soles" prefWidth="180"
+                                  GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+                    </GridPane>
+                    <HBox spacing="10">
+                        <Button text="Guardar cambios"
+                                style="-fx-background-color:#2563EB; -fx-text-fill:white; -fx-font-weight:bold;
+                                       -fx-background-radius:8; -fx-padding:9 16 9 16;"/>
+                        <Button text="Restaurar"
+                                style="-fx-background-color:#F8FAFC; -fx-text-fill:#64748B;
+                                       -fx-border-color:#E2E8F0; -fx-border-radius:8; -fx-background-radius:8;"/>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="12" prefWidth="290"
+                      style="-fx-background-color:#FFFFFF; -fx-background-radius:12; -fx-padding:18;
+                             -fx-effect:dropshadow(gaussian, rgba(0,0,0,0.07), 10, 0, 0, 2);">
+                    <Label text="Preferencias"
+                           style="-fx-font-size:14px; -fx-font-weight:bold; -fx-text-fill:#0F172A;"/>
+                    <CheckBox text="Aplicar IGV por defecto" selected="true"/>
+                    <CheckBox text="Mostrar alertas de stock bajo" selected="true"/>
+                    <CheckBox text="Imprimir ticket al vender"/>
+                    <CheckBox text="Solicitar confirmacion al eliminar" selected="true"/>
+                    <Separator/>
+                    <Label text="Stock minimo" style="-fx-text-fill:#64748B;"/>
+                    <Spinner prefWidth="120"/>
+                </VBox>
+            </HBox>
+
+            <HBox spacing="16" alignment="TOP_LEFT">
+                <VBox spacing="12" HBox.hgrow="ALWAYS"
+                      style="-fx-background-color:#FFFFFF; -fx-background-radius:12; -fx-padding:18;
+                             -fx-effect:dropshadow(gaussian, rgba(0,0,0,0.07), 10, 0, 0, 2);">
+                    <Label text="Series de comprobantes"
+                           style="-fx-font-size:14px; -fx-font-weight:bold; -fx-text-fill:#0F172A;"/>
+                    <TableView prefHeight="220">
+                        <columns>
+                            <TableColumn text="Tipo" prefWidth="160"/>
+                            <TableColumn text="Serie" prefWidth="120"/>
+                            <TableColumn text="Correlativo" prefWidth="140"/>
+                            <TableColumn text="Activo" prefWidth="100"/>
+                            <TableColumn text="Acciones" prefWidth="120"/>
+                        </columns>
+                        <placeholder>
+                            <Label text="Configura las series de venta disponibles"
+                                   style="-fx-text-fill:#94A3B8;"/>
+                        </placeholder>
+                    </TableView>
+                </VBox>
+
+                <VBox spacing="12" prefWidth="330"
+                      style="-fx-background-color:#FFFFFF; -fx-background-radius:12; -fx-padding:18;
+                             -fx-effect:dropshadow(gaussian, rgba(0,0,0,0.07), 10, 0, 0, 2);">
+                    <Label text="Seguridad"
+                           style="-fx-font-size:14px; -fx-font-weight:bold; -fx-text-fill:#0F172A;"/>
+                    <ComboBox promptText="Perfil predeterminado" prefWidth="240"/>
+                    <PasswordField promptText="Nueva clave de administrador"/>
+                    <PasswordField promptText="Confirmar clave"/>
+                    <Button text="Actualizar seguridad" maxWidth="1.7976931348623157E308"
+                            style="-fx-background-color:#0F172A; -fx-text-fill:white; -fx-font-weight:bold;
+                                   -fx-background-radius:8; -fx-padding:9 16 9 16;"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </content>
+</ScrollPane>

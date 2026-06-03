@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/17.0.12"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="pe.edu.upeu.syselectrotech.controller.MarcaController"
+      spacing="16"
+      stylesheets="@../css/erp-theme.css"
+      style="-fx-background-color:#F1F5F9; -fx-padding:24;">
+
+    <Label text="Gestión de Marcas"
+           style="-fx-font-size:20px; -fx-font-weight:bold; -fx-text-fill:#0F172A;"/>
+
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <TextField fx:id="txtNombre" promptText="Nombre de marca"
+                   prefWidth="280" styleClass="text-field"/>
+        <Button text="💾 Guardar" onAction="#guardar" styleClass="btn-primary"/>
+        <Button text="🔄 Limpiar" onAction="#limpiar" styleClass="btn-secondary"/>
+    </HBox>
+
+    <HBox spacing="8" alignment="CENTER_LEFT">
+        <TextField fx:id="txtBuscar" promptText="🔍 Buscar marca..."
+                   prefWidth="300" styleClass="text-field"
+                   onKeyReleased="#buscar"/>
+    </HBox>
+
+    <TableView fx:id="tblMarcas" VBox.vgrow="ALWAYS" styleClass="table-view">
+        <columns>
+            <TableColumn fx:id="colId"     text="ID"       prefWidth="80"/>
+            <TableColumn fx:id="colNombre" text="Nombre"   prefWidth="400"/>
+            <TableColumn fx:id="colAccion" text="Acciones" prefWidth="180"/>
+        </columns>
+    </TableView>
+</VBox>
